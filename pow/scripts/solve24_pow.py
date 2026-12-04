@@ -13,6 +13,7 @@ import json
 
 OPS = ('+', '-', '*', '/', '^')
 LIMIT = 100000
+KEEP_TRIVIAL = False  # True 时保留平凡幂 1^n、a^1
 
 def eval_ast(ast):
     tag = ast[0]
@@ -85,7 +86,7 @@ def gen(nums):
                             v = va / vb
                         else:
                             if not _valid_pow(vb): continue
-                            if va == 1 or vb == 1: continue  # 剔除平凡幂 1^n、a^1
+                            if not KEEP_TRIVIAL and (va == 1 or vb == 1): continue
                             v = va ** int(vb)
                     except ZeroDivisionError:
                         continue
